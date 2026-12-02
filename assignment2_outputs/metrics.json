@@ -1,0 +1,206 @@
+{
+  "ingestion": {
+    "lines": 1098210,
+    "records": 1098209,
+    "bronze": 1085363,
+    "quarantine": {
+      "zero_timestamp": 12845,
+      "wrong_field_count": 1
+    }
+  },
+  "silver": {
+    "rows": 1030990,
+    "exact_duplicates": 54018,
+    "key_duplicates": 54373,
+    "sessions": 436
+  },
+  "gold": {
+    "windows": 24061,
+    "activities": [
+      "Walking",
+      "Jogging",
+      "Upstairs",
+      "Downstairs",
+      "Sitting",
+      "Standing"
+    ]
+  },
+  "mllib": {
+    "validation": [
+      {
+        "model": "RandomForest",
+        "accuracy": 0.8182,
+        "f1": 0.766,
+        "fit_time_s": 6.3
+      },
+      {
+        "model": "LogisticRegression",
+        "accuracy": 0.8107,
+        "f1": 0.7451,
+        "fit_time_s": 7.49
+      }
+    ],
+    "best_model": "RandomForest",
+    "test": {
+      "accuracy": 0.8229166666666666,
+      "f1": 0.8086837917357083,
+      "n": 4800
+    },
+    "test_recall": {
+      "Walking": 0.926,
+      "Jogging": 0.967,
+      "Upstairs": 0.402,
+      "Downstairs": 0.406,
+      "Sitting": 0.842,
+      "Standing": 0.9
+    }
+  },
+  "dl_training": {
+    "world_size": 2,
+    "local_windows": 8037,
+    "steps_per_epoch": 126,
+    "train_time": 14.483851671218872,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.7422,
+        "val_accuracy": 0.8339
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.3595,
+        "val_accuracy": 0.8794
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2682,
+        "val_accuracy": 0.8936
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2074,
+        "val_accuracy": 0.8609
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.1676,
+        "val_accuracy": 0.9181
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.1437,
+        "val_accuracy": 0.9118
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.1177,
+        "val_accuracy": 0.9108
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.1097,
+        "val_accuracy": 0.9121
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0984,
+        "val_accuracy": 0.9077
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.082,
+        "val_accuracy": 0.9089
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0761,
+        "val_accuracy": 0.8964
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0767,
+        "val_accuracy": 0.914
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0608,
+        "val_accuracy": 0.9033
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.0621,
+        "val_accuracy": 0.9089
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.0515,
+        "val_accuracy": 0.8983
+      }
+    ]
+  },
+  "dl_scaling": {
+    "time_1_worker_s": 19.98,
+    "time_2_workers_s": 14.48,
+    "speedup": 1.38,
+    "efficiency": 0.69,
+    "best_val_accuracy_1_worker": 0.9174
+  },
+  "dl": {
+    "test": {
+      "accuracy": 0.876875,
+      "f1": 0.8759017490508986,
+      "n": 4800
+    },
+    "test_recall": {
+      "Walking": 0.871,
+      "Jogging": 0.969,
+      "Upstairs": 0.645,
+      "Downstairs": 0.828,
+      "Sitting": 0.842,
+      "Standing": 0.993
+    }
+  },
+  "streaming": {
+    "micro_batches": 20,
+    "windows_scored": 2393,
+    "live_accuracy": 0.8191,
+    "late_readings_sent": 392,
+    "state_rows_dropped_by_watermark": 6
+  },
+  "team": {
+    "name": "team-XX",
+    "members": [
+      "Jamila Ouzzane",
+      "Ayoub Moutik"
+    ]
+  },
+  "spark_version": "4.2.0",
+  "torch_version": "2.11.0+cpu",
+  "config": {
+    "window": "4 seconds",
+    "slide": "2 seconds",
+    "seq_len": 64,
+    "session_gap_ms": 1000,
+    "val_users": [
+      3,
+      8,
+      18,
+      29
+    ],
+    "test_users": [
+      5,
+      12,
+      19,
+      27,
+      31,
+      36
+    ],
+    "watermark": "10 seconds",
+    "epochs": 15,
+    "global_batch": 128,
+    "lr": 0.001,
+    "num_workers": 2
+  },
+  "fallback_model_used": false,
+  "created_at": "2026-11-10 10:05:45"
+}
