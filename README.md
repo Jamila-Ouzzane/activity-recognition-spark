@@ -61,4 +61,4 @@ Jamila Ouzzane · Ayoub Moutik (Advanced Big Data course)
 
 ## Data
 
-WISDM Activity Prediction dataset v1.1, Fordham University: https://www.cis.fordham.edu/wisdm/dataset.php
+[WISDM Activity Prediction dataset v1.1](https://www.cis.fordham.edu/wisdm/dataset.php), Fordham University. J. R. Kwapisz, G. M. Weiss, S. A. Moore, "Activity Recognition using Cell Phone Accelerometers", SIGKDD Explorations 12(2), 2010.
